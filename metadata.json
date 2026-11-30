@@ -1,0 +1,6 @@
+{
+  "name": "Vortex Boost",
+  "description": "Shizuku-powered Game Launcher, System Booster, Touch Sensitivity Tuner, and Floating FPS Overlay HUD",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Vortex Boost</string>
+    <string name="overlay_channel_name">Game Boost Overlay</string>
+    <string name="overlay_channel_description">Keeps the floating FPS and boost HUD active while gaming</string>
+    <string name="overlay_notification_title">Vortex Boost Active</string>
+    <string name="overlay_notification_text">Floating gaming HUD is running</string>
+</resources>
