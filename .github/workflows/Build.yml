@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # Cho phép bấm nút build thủ công
+  workflow_dispatch:
 
 jobs:
   build:
@@ -18,8 +18,21 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+    # Bước này tự tạo gradlew nếu bạn chưa up lên
+    - name: Setup Gradle Wrapper
+      run: |
+        if [ ! -f gradlew ]; then
+          echo "Không tìm thấy gradlew, đang tự tạo..."
+          gradle wrapper
+        fi
+        chmod +x gradlew
+
+    # Bước này tạo file .env từ secrets (nếu bạn có dùng)
+    - name: Create .env file
+      run: |
+        if [ -f .env.example ]; then
+          cp .env.example .env
+        fi
 
     - name: Build Debug APK
       run: ./gradlew assembleDebug
